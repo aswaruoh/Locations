@@ -1,0 +1,15 @@
+
+:root{--blue:#244A9B;--navy:#071A5C;--cream:#FFFDF5}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#eef1f8;color:var(--navy)}
+header{background:var(--blue);color:#fff;padding:10px 14px}header b{font-size:18px;direction:ltr;display:inline-block}header small{display:block;opacity:.85}
+.wrap{max-width:720px;margin:auto;padding:10px}
+.card{background:#fff;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:0 1px 4px #0002}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,button,a.btn{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--blue);background:#fff;color:var(--navy);text-decoration:none}
+a.btn,button.on{background:var(--blue);color:#fff}
+.tabs button{flex:1}.tabs button.on{background:var(--navy)}
+#stage{position:relative;width:100%;line-height:0}#stage img{width:100%;display:block;border-radius:6px;border:1px solid #ccd}
+#stage svg{position:absolute;inset:0;width:100%;height:100%}
+.leg label{display:flex;align-items:center;gap:6px;margin:4px 0;cursor:pointer}.sw{width:26px;height:5px;border-radius:3px;display:inline-block}
+.note{font-size:12px;color:#556;line-height:1.6}
+@keyframes pulse{0%{r:.016}50%{r:.026}100%{r:.016}}
