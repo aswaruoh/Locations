@@ -10,10 +10,12 @@ $('bt').textContent=D.title;
 $('sel').innerHTML=all.map(c=>`<option value="${c}">${D.b}-${c}</option>`).join('');
 function starts(f){return Object.keys(D.floors[f].pts).filter(c=>/^ST/.test(c)||(f==='G'&&/^EN/.test(c)))}
 function corridorX(f){const p=D.floors[f].pts;return p.COR?p.COR[0]:0.5}
-function path(f,s,t){const p=D.floors[f].pts,cx=corridorX(f),a=p[s],b=t;return [a,[cx,a[1]],[cx,b[1]],b]}
+function path(f,s,t,tc){const F=D.floors[f],p=F.pts,cx=corridorX(f),a=p[s],b=t,ce=tc&&F.cells&&F.cells[tc];
+  if(ce&&ce.d){const dy=ce.d[1];return [a,[cx,a[1]],[cx,dy],[ce.d[0],dy],[b[0],dy],b]}
+  return [a,[cx,a[1]],[cx,b[1]],b]}
 function routesFor(f,tgt){ // list of {id,label,floor,pts,dash}
   const r=[],tf=cur.split('-')[0],tc=cur.slice(2),P=D.floors[f].pts;
-  if(f===tf){starts(f).filter(s=>s!==tc).forEach(s=>{const lab=/^EN/.test(s)?'من المدخل '+s:'من الدرج '+s;r.push({id:f+s,label:lab,pts:path(f,s,tgt),dash:false})})}
+  if(f===tf){starts(f).filter(s=>s!==tc).forEach(s=>{const lab=/^EN/.test(s)?'من المدخل '+s:'من الدرج '+s;r.push({id:f+s,label:lab,pts:path(f,s,tgt,tc),dash:false})})}
   else if(f==='G'){ // reach the stairs from entrances
     const ents=starts('G').filter(c=>/^EN/.test(c)),sts=starts('G').filter(c=>/^ST/.test(c));
     ents.forEach(e=>sts.forEach(s=>r.push({id:'G'+e+s,label:`من ${e} إلى الدرج ${s}`,pts:path('G',e,P[s]),dash:true})))}
@@ -25,6 +27,8 @@ function draw(){
   const rs=routesFor(floor,F.pts[tc]);
   $('routes').innerHTML=rs.length?rs.map((r,i)=>`<label><input type="checkbox" ${hidden[r.id]?'':'checked'} onchange="tog('${r.id}')"><span class="sw" style="background:${COLS[i%5]}${r.dash?';opacity:.6':''}"></span>${r.label}</label>`).join(''):'<div class="note">لا مسارات على هذا الدور.</div>';
   let s='';
+  const ce=floor===tf&&F.cells&&F.cells[tc];
+  if(ce){const r=ce.r;s+=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" fill="#fcc419" fill-opacity=".42" stroke="#e67700" style="stroke-width:2px" vector-effect="non-scaling-stroke"/>`}
   rs.forEach((r,i)=>{if(hidden[r.id])return;const c=COLS[i%5];
     s+=`<polyline points="${r.pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width=".009" stroke-linejoin="round" stroke-linecap="round" ${r.dash?'stroke-dasharray=".02 .014"':''} vector-effect="non-scaling-stroke" style="stroke-width:5px"/>`});
   const sx=F.w/F.h; // keep circles round: svg is stretched, so use ellipses via transform
