@@ -37,14 +37,14 @@ function draw(){
     s+=`<polyline points="${r.pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width=".009" stroke-linejoin="round" stroke-linecap="round" ${r.dash?'stroke-dasharray=".02 .014"':''} vector-effect="non-scaling-stroke" style="stroke-width:5px"/>`});
   const sx=F.w/F.h; // keep circles round: svg is stretched, so use ellipses via transform
   Object.entries(F.pts).forEach(([c,p])=>{const isT=f2=>floor===tf&&c===tc;
-    if(/^ST|^EN/.test(c)){s+=`<g transform="translate(${p[0]},${p[1]}) scale(${1/F.w*1},${1/F.h})"><rect x="-13" y="-9" width="26" height="18" rx="4" fill="#fff" stroke="#071A5C"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#071A5C">${c}</text></g>`}
+    if(/^ST|^EN/.test(c)){s+=`<g transform="translate(${p[0]},${p[1]}) scale(${1/F.w*1},${1/F.h})"><rect x="-13" y="-9" width="26" height="18" rx="4" fill="#fff" stroke="#071A5C"/><text direction="ltr" unicode-bidi="embed" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#071A5C">${c}</text></g>`}
     });
-  if(floor===tf){const p=F.pts[tc];s+=`<g transform="translate(${p[0]},${p[1]}) scale(${1/F.w},${1/F.h})"><circle r="22" fill="#e03131" opacity=".25"><animate attributeName="r" values="14;28;14" dur="1.6s" repeatCount="indefinite"/></circle><circle r="11" fill="#e03131" stroke="#fff" stroke-width="3"/><text y="-30" text-anchor="middle" font-size="16" font-weight="700" fill="#e03131" stroke="#fff" stroke-width="3" paint-order="stroke">${tc}</text></g>`}
+  if(floor===tf){const p=F.pts[tc];s+=`<g transform="translate(${p[0]},${p[1]}) scale(${1/F.w},${1/F.h})"><circle r="22" fill="#e03131" opacity=".25"><animate attributeName="r" values="14;28;14" dur="1.6s" repeatCount="indefinite"/></circle><circle r="11" fill="#e03131" stroke="#fff" stroke-width="3"/><text direction="ltr" unicode-bidi="embed" y="-30" text-anchor="middle" font-size="16" font-weight="700" fill="#e03131" stroke="#fff" stroke-width="3" paint-order="stroke">${tc}</text></g>`}
   $('svg').innerHTML=s;
   $('code').textContent=D.b+'-'+cur;
   const ll=D.locs[D.b+'-'+cur];$('gm').href=ll?`https://www.google.com/maps?q=${ll[0]},${ll[1]}`:'#';
   $('info').textContent=floor===tf?'النقطة الحمراء هي مكان الفراغ.':'الفراغ في دور آخر (★). اصعد بالدرج المبيّن ثم افتح تبويب الدور.';
-  try{history.replaceState(null,'',BASEPATH+'/'+D.cx+'/'+D.b+'/'+cur.split('-')[0]+'/'+cur.split('-')[1])}catch(e){}}
+  try{history.replaceState(null,'',BASEPATH+'/'+D.cx+'/'+D.b+'/'+cur.split('-')[0]+'/'+cur.split('-').slice(1).join('-'))}catch(e){}}
 function setFloor(f){floor=f;draw()}function tog(id){hidden[id]=!hidden[id];draw()}
 $('all').onclick=()=>{const rs=routesFor(floor,D.floors[floor].pts[cur.slice(2)]);const anyOn=rs.some(r=>!hidden[r.id]);rs.forEach(r=>hidden[r.id]=anyOn);draw()};
 $('sel').onchange=e=>{cur=e.target.value;floor=cur.split('-')[0];draw()};$('sel').value=cur;draw();
