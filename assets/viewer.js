@@ -8,16 +8,20 @@ let floor=cur.split('-')[0];const hidden={};
 const $=id=>document.getElementById(id);
 $('bt').textContent=D.title;
 $('sel').innerHTML=all.map(c=>`<option value="${c}">${D.b}-${c}</option>`).join('');
-function starts(f){return Object.keys(D.floors[f].pts).filter(c=>/^ST/.test(c)||(f==='G'&&/^EN/.test(c)))}
+function starts(f){return Object.keys(D.floors[f].pts).filter(c=>/^ST/.test(c)||(f==='G'&&/^(EN|DSE|EH)/.test(c)))}
 function corridorX(f){const p=D.floors[f].pts;return p.COR?p.COR[0]:0.5}
-function path(f,s,t,tc){const F=D.floors[f],p=F.pts,cx=corridorX(f),a=p[s],b=t,ce=tc&&F.cells&&F.cells[tc];
+function path(f,s,t,tc){const F=D.floors[f],p=F.pts,a=p[s],b=t,ce=tc&&F.cells&&F.cells[tc];
+  if(F.land){const cy=p.COR?p.COR[1]:0.5;
+    if(ce&&ce.d){const dx=ce.d[0];return [a,[a[0],cy],[dx,cy],[dx,ce.d[1]],[dx,b[1]],b]}
+    return [a,[a[0],cy],[b[0],cy],b]}
+  const cx=corridorX(f);
   if(ce&&ce.d){const dy=ce.d[1];return [a,[cx,a[1]],[cx,dy],[ce.d[0],dy],[b[0],dy],b]}
   return [a,[cx,a[1]],[cx,b[1]],b]}
 function routesFor(f,tgt){ // list of {id,label,floor,pts,dash}
   const r=[],tf=cur.split('-')[0],tc=cur.slice(2),P=D.floors[f].pts;
-  if(f===tf){starts(f).filter(s=>s!==tc).forEach(s=>{const lab=/^EN/.test(s)?'من المدخل '+s:'من الدرج '+s;r.push({id:f+s,label:lab,pts:path(f,s,tgt,tc),dash:false})})}
+  if(f===tf){starts(f).filter(s=>s!==tc).forEach(s=>{const lab=/^ST/.test(s)?'من الدرج '+s:'من المدخل '+s;r.push({id:f+s,label:lab,pts:path(f,s,tgt,tc),dash:false})})}
   else if(f==='G'){ // reach the stairs from entrances
-    const ents=starts('G').filter(c=>/^EN/.test(c)),sts=starts('G').filter(c=>/^ST/.test(c));
+    const ents=starts('G').filter(c=>!/^ST/.test(c)),sts=starts('G').filter(c=>/^ST/.test(c));
     ents.forEach(e=>sts.forEach(s=>r.push({id:'G'+e+s,label:`من ${e} إلى الدرج ${s}`,pts:path('G',e,P[s]),dash:true})))}
   return r}
 function draw(){
