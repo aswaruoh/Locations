@@ -15,6 +15,7 @@ function path(f,s,t,tc){const F=D.floors[f],p=F.pts,a=p[s],b=t,ce=tc&&F.cells&&F
     if(ce&&ce.d){const dx=ce.d[0];return [a,[a[0],cy],[dx,cy],[dx,ce.d[1]],[dx,b[1]],b]}
     return [a,[a[0],cy],[b[0],cy],b]}
   const cx=corridorX(f);
+  if(ce&&ce.v){const v=ce.v;return [a,[cx,a[1]],[cx,v[0][1]],...v,b]} // private toilet: through its parent room
   if(ce&&ce.d){const dy=ce.d[1];return [a,[cx,a[1]],[cx,dy],[ce.d[0],dy],[b[0],dy],b]}
   return [a,[cx,a[1]],[cx,b[1]],b]}
 function routesFor(f,tgt){ // list of {id,label,floor,pts,dash}
